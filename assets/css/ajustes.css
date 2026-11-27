@@ -1,0 +1,289 @@
+/* ==========================================================
+   Ajustes de contraste e ícones (27/11/2026)
+   Carregado depois do style.css. Para desfazer, basta remover
+   a linha <link ... ajustes.css> das páginas (ou apagar este arquivo).
+   Cores: só tons do brandbook.
+     #282822 preto | #454938 verde escuro | #859162 verde-oliva
+     #ADB595 verde claro | #F8F7E5 bege claro
+   ========================================================== */
+
+/* ---------- 1. Texto corrido ----------
+   Antes: #ADB595 sobre branco (2,1:1). Agora: #454938 (9,2:1). */
+.section-title p,
+.section-title-s2 p,
+.section-title-s3 p,
+.section-title-s5 p,
+.feature-grid p,
+.right-col p,
+.details p,
+.service-single-content p,
+.project-details p,
+.contact-info p,
+.grid p,
+.quoter span,
+.service-single-content li,
+.project-details li {
+  color: #454938;
+}
+
+/* Rótulos pequenos acima dos títulos ("Nossa História", "Contato").
+   Antes: #859162 em 14px (3,4:1). Agora: verde escuro, em negrito. */
+.section-title-s2 > span,
+.section-title-s5 > span,
+.section-title > span {
+  color: #454938;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Em fundo escuro o rótulo usa o verde claro (6,5:1). */
+.section-title-s4 > span {
+  color: #ADB595;
+}
+
+/* Página de contato: títulos, textos e campos do formulário. */
+.contact-info-col .contact-info li h4,
+.contact-info-col .contact-info li p,
+.contact-form-col .section-title-s2 p {
+  color: #454938 !important;
+}
+/* Texto de exemplo dentro dos campos: antes #9D9C9C (2,7:1). */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder,
+form input::placeholder,
+form textarea::placeholder {
+  color: #6B6E5F;
+  opacity: 1;
+}
+.contact-form select,
+form select {
+  color: #454938;
+}
+
+/* ---------- 2. Botões ----------
+   Antes: texto branco sobre #859162 (3,4:1). Agora: fundo #454938 (9,2:1). */
+.theme-btn,
+.theme-btn-s2,
+.theme-btn-s3,
+.theme-btn button,
+.theme-btn-s2 button,
+.contact-form button,
+button.theme-btn,
+.widget > a,
+.contact-widget a {
+  background-color: #454938 !important;
+  border-color: #454938 !important;
+  color: #fff !important;
+}
+.theme-btn:hover,
+.theme-btn-s2:hover,
+.theme-btn button:hover,
+.contact-form button:hover,
+.widget > a:hover,
+.contact-widget a:hover,
+.theme-btn:focus-visible,
+.theme-btn-s2:focus-visible {
+  background-color: #282822 !important;
+  border-color: #282822 !important;
+}
+
+/* ---------- 3. Abas do banner da home ---------- */
+/* Aba inativa: antes #ADB595 sobre cinza (1,9:1). */
+.swiper-pagination-bullet,
+.swiper-pagination-bullet div,
+.swiper-pagination-bullet h4 {
+  color: #454938;
+}
+/* Aba ativa: fundo verde escuro em vez do oliva. */
+.swiper-pagination-bullet-active {
+  background-color: #454938 !important;
+}
+.swiper-pagination-bullet-active,
+.swiper-pagination-bullet-active div,
+.swiper-pagination-bullet-active h4 {
+  color: #fff !important;
+}
+
+/* Aba ativa da página de serviços. */
+.active > a {
+  background-color: #454938 !important;
+  color: #fff !important;
+}
+
+/* "Nossos Cliente": legenda oliva sobre verde escuro (2,8:1). */
+p.cat,
+.cat p {
+  color: #F8F7E5 !important;
+}
+
+/* Bloco escuro "Nossas Soluções Jurídicas": texto continua claro. */
+.service-section .section-title-s2 p,
+.service-section p {
+  color: #F8F7E5;
+}
+
+/* ---------- 4. Ícones de WhatsApp e redes no topo ----------
+   Antes: ícones de 13px numa área de 13x16px.
+   Agora: área de toque de 40x40px, ícone de 18px, círculo de destaque. */
+.topbar .social ul {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.topbar .social ul li {
+  float: none;
+  margin: 0;
+  padding: 0;
+}
+.topbar .social ul li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(248, 247, 229, 0.12);
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+.topbar .social ul li a i {
+  font-size: 18px;
+  line-height: 1;
+}
+.topbar .social ul li a:hover,
+.topbar .social ul li a:focus-visible {
+  background-color: #859162;
+  color: #fff;
+}
+
+/* ---------- 5. Botão flutuante de WhatsApp ----------
+   Antes: 56px, ícone de 16px, oliva.
+   Agora: 64px, ícone de 30px, verde escuro com borda clara e rótulo no desktop. */
+a[aria-label="Falar no WhatsApp"] {
+  width: 64px !important;
+  height: 64px !important;
+  left: 24px !important;
+  bottom: 24px !important;
+  background: #454938 !important;
+  border: 2px solid #F8F7E5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+a[aria-label="Falar no WhatsApp"] i {
+  font-size: 30px !important;
+  line-height: 1 !important;
+  padding-top: 0 !important;
+  display: flex;
+}
+a[aria-label="Falar no WhatsApp"]:hover,
+a[aria-label="Falar no WhatsApp"]:focus-visible {
+  background: #282822 !important;
+  transform: scale(1.06);
+}
+/* Rótulo ao lado do botão em telas grandes. */
+@media (min-width: 992px) {
+  a[aria-label="Falar no WhatsApp"]::after {
+    content: "Fale no WhatsApp";
+    position: absolute;
+    left: 74px;
+    white-space: nowrap;
+    background: #F8F7E5;
+    color: #282822;
+    font: 700 14px/1 "Muli", sans-serif;
+    padding: 10px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+}
+@media (max-width: 767px) {
+  a[aria-label="Falar no WhatsApp"] {
+    left: 16px !important;
+    bottom: 16px !important;
+    width: 58px !important;
+    height: 58px !important;
+  }
+}
+
+/* ---------- 6. Ícones da página de contato ----------
+   Antes: oliva claro. Agora: verde escuro, dentro de um círculo bege. */
+.contact-info-col .contact-info ul li > i {
+  color: #454938 !important;
+  background-color: #F8F7E5;
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.contact-info-col .contact-info ul li > i:before {
+  font-size: 30px !important;
+  margin: 0 !important;
+}
+
+/* ---------- 7. Blog, FAQ e 404 ---------- */
+.entry-meta span,
+.entry-meta,
+.post-control-link,
+.blog-content p,
+.panel-body p,
+.error-message p {
+  color: #454938 !important;
+}
+.read-more,
+.entry-details .read-more {
+  color: #454938 !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.read-more:hover {
+  color: #282822 !important;
+}
+.section-title-s3 > span {
+  color: #454938;
+  font-weight: 700;
+}
+/* Perguntas do FAQ: fundo verde escuro em vez do oliva. */
+.panel-heading a,
+.panel-default > .panel-heading a {
+  background-color: #454938 !important;
+  color: #fff !important;
+}
+
+/* Botão "voltar ao topo": fundo sólido. */
+.back-to-top {
+  background-color: #454938 !important;
+}
+
+/* Foco visível para quem navega pelo teclado. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #859162;
+  outline-offset: 2px;
+}
+
+/* ---------- 8. Texturas do brandbook (Elementos de apoio) ----------
+   Aplicadas como fundo sutil: uma camada da cor do fundo por cima deixa
+   o desenho com cerca de 8% de intensidade, sem atrapalhar a leitura.
+   textura-verde.png: para fundos claros. textura-bege.png: para fundos escuros. */
+.feature-section {
+  background-color: #F8F7E5 !important;
+  background-image: linear-gradient(rgba(248,247,229,.9), rgba(248,247,229,.9)), url("../images/brand/textura-verde.png") !important;
+  background-size: auto, 720px auto !important;
+}
+.service-section .right-col {
+  background-color: #454938 !important;
+  background-image: linear-gradient(rgba(69,73,56,.93), rgba(69,73,56,.93)), url("../images/brand/textura-bege.png") !important;
+  background-size: auto, 720px auto !important;
+}
+.blog-section {
+  background-color: #282822 !important;
+  background-image: linear-gradient(rgba(40,40,34,.93), rgba(40,40,34,.93)), url("../images/brand/textura-bege.png") !important;
+  background-size: auto, 720px auto !important;
+}
+.site-footer .upper-footer {
+  background-image: linear-gradient(rgba(69,73,56,.95), rgba(69,73,56,.95)), url("../images/brand/textura-bege.png") !important;
+  background-size: auto, 720px auto !important;
+}
