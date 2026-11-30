@@ -287,3 +287,407 @@ button:focus-visible {
   background-image: linear-gradient(rgba(69,73,56,.95), rgba(69,73,56,.95)), url("../images/brand/textura-bege.png") !important;
   background-size: auto, 720px auto !important;
 }
+
+/* ==========================================================
+   9. Reorganização da Home (30/11/2026)
+   Grades com CSS Grid e unidades relativas: o layout se ajusta
+   à largura e ao zoom do navegador (100% a 300%).
+   ========================================================== */
+
+/* ---------- 9.1 Nossas Soluções Jurídicas ----------
+   Antes: foto e texto em floats com altura igualada por script,
+   a foto ficava enorme e as duas colunas terminavam desalinhadas. */
+.service-section .content-area {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: stretch;
+}
+.service-section .content-area::before,
+.service-section .content-area::after { display: none !important; }
+.service-section .left-col,
+.service-section .right-col {
+  float: none !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.service-section .left-col {
+  display: flex !important;
+  align-items: flex-end;
+  padding: clamp(1.5rem, 4vw, 3.5rem) !important;
+  min-height: 26rem !important;
+  background-position: center 30% !important;
+}
+.service-section .left-col .inner-content { display: block !important; }
+.service-section .left-col blockquote {
+  font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem) !important;
+  line-height: 1.55 !important;
+  color: #F8F7E5 !important;
+  margin-bottom: 0.75rem !important;
+}
+.service-section .left-col h4 { color: #ADB595 !important; font-size: 0.95rem !important; }
+.service-section .right-col { padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 4vw, 4.5rem) !important; }
+.service-section .right-col .section-title-s2 { max-width: 40rem; margin-bottom: 2.5rem !important; }
+.service-section .right-col .section-title-s2 h2 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem) !important; }
+.service-section .right-col .section-title-s2 p { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+.service-section .service-grids {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+}
+.service-section .service-grids::before,
+.service-section .service-grids::after { display: none !important; }
+.service-section .service-grids .grid {
+  width: auto !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 0 0 3.5rem !important;
+}
+.service-section .service-grids .fi { left: 0 !important; top: 0 !important; }
+.service-section .service-grids .fi:before { font-size: 2rem !important; color: #ADB595 !important; }
+.service-section .service-grids h3 { font-size: 1.2rem !important; margin: 0 0 0.4rem !important; }
+.service-section .service-grids h3 a { color: #F8F7E5 !important; }
+.service-section .service-grids h3 a:hover { color: #ADB595 !important; }
+.service-section .service-grids p { font-size: 0.95rem !important; line-height: 1.6 !important; margin: 0 !important; }
+@media (max-width: 991px) {
+  .service-section .content-area { grid-template-columns: minmax(0, 1fr); }
+  .service-section .left-col { min-height: 20rem !important; }
+}
+@media (max-width: 600px) {
+  .service-section .service-grids { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}
+
+/* ---------- 9.2 Nossos clientes ----------
+   Antes: carrossel com 4 fotos soltas que não preenchiam a largura
+   e textos escondidos. Agora: grade alinhada ao conteúdo, o público
+   sempre visível e o detalhe revelado ao passar o mouse ou tocar. */
+.case-studies-section .content-area {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 15px clamp(4rem, 8vw, 6rem);
+}
+.case-studies-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: -1rem 0 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #454938;
+}
+.case-studies-hint i { font-size: 1.15rem; line-height: 0; display: inline-flex; color: #859162; }
+.case-studies-section .case-studies-grids {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.case-studies-section .case-studies-grids .grid {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 6px 18px rgba(40, 40, 34, 0.14);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.case-studies-section .case-studies-grids .grid .img-holder,
+.case-studies-section .case-studies-grids .grid .img-holder img {
+  width: 100%;
+  height: 100%;
+}
+.case-studies-section .case-studies-grids .grid .img-holder img {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.case-studies-section .case-studies-grids .grid .overlay {
+  opacity: 1 !important;
+  background: linear-gradient(to top, rgba(40, 40, 34, 0.95) 0%, rgba(40, 40, 34, 0.55) 42%, rgba(40, 40, 34, 0) 70%) !important;
+  transition: background 0.35s ease !important;
+}
+.case-studies-section .case-studies-grids .grid .content {
+  top: auto !important;
+  bottom: 0 !important;
+  padding: 1.25rem 1.25rem 1.35rem !important;
+  text-align: left !important;
+  transform: translateY(calc(100% - 4.25rem)) !important;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.case-studies-section .case-studies-grids .grid .cat {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem !important;
+  font-family: "Roboto Slab", serif;
+  font-size: 1.2rem !important;
+  font-weight: 400 !important;
+  color: #F8F7E5 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.case-studies-section .case-studies-grids .grid .cat::after {
+  content: "+";
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #F8F7E5;
+  color: #282822;
+  font: 700 1.25rem/1 "Muli", sans-serif;
+  transition: transform 0.35s ease, background-color 0.35s ease;
+}
+.case-studies-section .case-studies-grids .grid h3 {
+  margin: 0 !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+  opacity: 0;
+  transition: opacity 0.35s ease 0.05s;
+}
+.case-studies-section .case-studies-grids .grid h3 a { color: #F8F7E5 !important; pointer-events: none; }
+.case-studies-section .case-studies-grids .grid h3 a br { display: none; }
+/* Revelar: mouse, foco do teclado ou toque */
+.case-studies-section .case-studies-grids .grid:hover,
+.case-studies-section .case-studies-grids .grid:focus-visible,
+.case-studies-section .case-studies-grids .grid.is-open {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(40, 40, 34, 0.24);
+}
+.case-studies-section .case-studies-grids .grid:focus-visible { outline: 3px solid #FC6131; outline-offset: 3px; }
+.case-studies-section .case-studies-grids .grid:hover .img-holder img,
+.case-studies-section .case-studies-grids .grid:focus-visible .img-holder img,
+.case-studies-section .case-studies-grids .grid.is-open .img-holder img { transform: scale(1.06); }
+.case-studies-section .case-studies-grids .grid:hover .overlay,
+.case-studies-section .case-studies-grids .grid:focus-visible .overlay,
+.case-studies-section .case-studies-grids .grid.is-open .overlay {
+  background: linear-gradient(to top, rgba(69, 73, 56, 0.97) 0%, rgba(69, 73, 56, 0.85) 55%, rgba(69, 73, 56, 0.35) 100%) !important;
+}
+.case-studies-section .case-studies-grids .grid:hover .content,
+.case-studies-section .case-studies-grids .grid:focus-visible .content,
+.case-studies-section .case-studies-grids .grid.is-open .content { transform: translateY(0) !important; }
+.case-studies-section .case-studies-grids .grid:hover h3,
+.case-studies-section .case-studies-grids .grid:focus-visible h3,
+.case-studies-section .case-studies-grids .grid.is-open h3 { opacity: 1; }
+.case-studies-section .case-studies-grids .grid:hover .cat::after,
+.case-studies-section .case-studies-grids .grid:focus-visible .cat::after,
+.case-studies-section .case-studies-grids .grid.is-open .cat::after { transform: rotate(45deg); background: #ADB595; }
+/* Convite visual: o "+" pulsa até a primeira interação */
+@media (prefers-reduced-motion: no-preference) {
+  .case-studies-section .case-studies-grids:not(.was-used) .grid .cat::after { animation: cs-pulse 2.4s ease-in-out infinite; }
+  .case-studies-section .case-studies-grids:not(.was-used) .grid:nth-child(2) .cat::after { animation-delay: 0.3s; }
+  .case-studies-section .case-studies-grids:not(.was-used) .grid:nth-child(3) .cat::after { animation-delay: 0.6s; }
+  .case-studies-section .case-studies-grids:not(.was-used) .grid:nth-child(4) .cat::after { animation-delay: 0.9s; }
+}
+@keyframes cs-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(248, 247, 229, 0.7); }
+  50% { box-shadow: 0 0 0 9px rgba(248, 247, 229, 0); }
+}
+@media (max-width: 991px) {
+  .case-studies-section .case-studies-grids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .case-studies-section .case-studies-grids { grid-template-columns: minmax(0, 1fr); }
+  .case-studies-section .case-studies-grids .grid { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- 9.3 Blog da Home ----------
+   Sem artigos publicados, a coluna da direita ficava vazia.
+   Agora o bloco fica centralizado, com o título em destaque. */
+.blog-section { padding-block: clamp(4rem, 8vw, 6.5rem) !important; }
+.blog-section .col-lg-8:not(:has(.entry-details)) { display: none; }
+.blog-section .col-lg-4:has(+ .col-lg-8:not(:has(.entry-details))) { width: 100%; float: none; }
+.blog-section .col-lg-4:has(+ .col-lg-8:not(:has(.entry-details))) .section-title-s4 {
+  max-width: 44rem;
+  margin: 0 auto !important;
+  padding-left: 0 !important;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.blog-section .section-title-s4 .icon { position: static !important; margin: 0 auto 1rem !important; }
+.blog-section .section-title-s4 span { color: #ADB595 !important; letter-spacing: 0.14em; font-weight: 700; }
+.blog-section .section-title-s4 h2 {
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem) !important;
+  line-height: 1.15 !important;
+  margin: 0.5rem 0 1rem !important;
+  text-wrap: balance;
+}
+.blog-section .section-title-s4 p {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+  color: #D9DBC9 !important;
+  max-width: 36rem;
+  margin: 0 auto 2rem !important;
+}
+.blog-section .section-title-s4 .theme-btn {
+  background-color: #F8F7E5 !important;
+  border-color: #F8F7E5 !important;
+  color: #282822 !important;
+  padding: 0 2rem !important;
+  min-height: 3.25rem;
+  display: inline-flex !important;
+  align-items: center;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+.blog-section .section-title-s4 .theme-btn:hover {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  color: #282822 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 9.4 Rodapé ----------
+   Títulos das colunas com mais contraste de hierarquia, links com
+   área de toque maior e o número de WhatsApp como botão. */
+.site-footer .upper-footer { padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 3.5rem) !important; }
+.site-footer .upper-footer .row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.1fr); gap: 2.5rem; }
+.site-footer .upper-footer .row::before,
+.site-footer .upper-footer .row::after { display: none !important; }
+.site-footer .upper-footer .row > .col { width: auto !important; float: none !important; margin: 0 !important; padding: 0 15px !important; }
+.site-footer .widget-title { margin-bottom: 1.25rem !important; }
+.site-footer .widget-title h3 {
+  font-family: "Muli", sans-serif !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #ADB595 !important;
+  margin: 0 !important;
+}
+.site-footer .about-widget .widget-title h3 {
+  font-family: "Roboto Slab", serif !important;
+  font-size: 1.6rem !important;
+  font-weight: 300 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #F8F7E5 !important;
+}
+.site-footer .about-widget p { font-size: 0.98rem !important; line-height: 1.75 !important; color: #D9DBC9 !important; max-width: 24rem; }
+.site-footer .widget ul { list-style: none; padding: 0; margin: 0; }
+.site-footer .widget ul li { margin: 0 !important; padding: 0 !important; font-size: 0.98rem; color: #D9DBC9; line-height: 1.6; }
+.site-footer .widget ul li + li { margin-top: 0.35rem !important; }
+.site-footer .widget ul li a { display: inline-block; padding: 0.5rem 0; color: #D9DBC9 !important; transition: color 0.2s ease, transform 0.2s ease; }
+.site-footer .widget ul li a:hover { color: #F8F7E5 !important; transform: translateX(3px); text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .contact-widget ul li:first-child { padding-bottom: 0.5rem !important; }
+.site-footer .widget ul li a.footer-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0;
+  padding: 0.65rem 1.1rem 0.65rem 0.85rem;
+  border-radius: 999px;
+  background: #25D366;
+  color: #0B3B1E !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.site-footer .widget ul li a.footer-wa i { font-size: 1.2rem; line-height: 0; display: inline-flex; }
+.site-footer .widget ul li a.footer-wa:hover { background: #1EBE5A; color: #04230F !important; transform: translateY(-2px); }
+.site-footer .lower-footer .copyright { color: #D9DBC9 !important; font-size: 0.9rem; }
+@media (max-width: 991px) {
+  .site-footer .upper-footer .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .site-footer .upper-footer .row { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+
+/* ---------- 9.5 Botão flutuante de WhatsApp ----------
+   Antes: verde escuro, sumia sobre as áreas escuras.
+   Agora: verde do WhatsApp, rótulo visível, anel pulsante e
+   resposta clara ao passar o mouse ou tocar. */
+a[aria-label="Falar no WhatsApp"] {
+  width: 4.25rem !important;
+  height: 4.25rem !important;
+  left: max(1.25rem, env(safe-area-inset-left, 0px)) !important;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)) !important;
+  background: #25D366 !important;
+  border: 3px solid #fff !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-color 0.25s ease !important;
+}
+a[aria-label="Falar no WhatsApp"] i { font-size: 2rem !important; color: #fff !important; }
+a[aria-label="Falar no WhatsApp"]::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid #25D366;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a[aria-label="Falar no WhatsApp"]::before { animation: wa-ring 2.6s ease-out infinite; }
+}
+@keyframes wa-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  80%, 100% { transform: scale(1.55); opacity: 0; }
+}
+a[aria-label="Falar no WhatsApp"]:hover,
+a[aria-label="Falar no WhatsApp"]:focus-visible {
+  background: #1EBE5A !important;
+  transform: translateY(-4px) scale(1.06) !important;
+  box-shadow: 0 16px 36px rgba(37, 211, 102, 0.45) !important;
+}
+a[aria-label="Falar no WhatsApp"]:active { transform: scale(0.96) !important; }
+a[aria-label="Falar no WhatsApp"]:hover::before { animation: none; opacity: 0; }
+@media (min-width: 992px) {
+  a[aria-label="Falar no WhatsApp"]::after {
+    left: 5rem !important;
+    background: #fff !important;
+    color: #0B3B1E !important;
+    font-size: 0.95rem !important;
+    padding: 0.7rem 1rem !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22) !important;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+  }
+  a[aria-label="Falar no WhatsApp"]:hover::after { background: #25D366 !important; color: #04230F !important; transform: translateX(4px); }
+}
+@media (max-width: 767px) {
+  a[aria-label="Falar no WhatsApp"] { width: 3.75rem !important; height: 3.75rem !important; }
+  a[aria-label="Falar no WhatsApp"] i { font-size: 1.75rem !important; }
+}
+
+/* Zoom e telas estreitas: nada passa da largura da tela */
+html, body { overflow-x: clip; }
+img { max-width: 100%; height: auto; }
+
+/* 9.6 Correções da conferência: camada do texto acima da foto, aviso centralizado,
+   grade de serviços sem margens negativas do tema no celular */
+.case-studies-section .case-studies-grids .grid .img-holder { position: relative; z-index: 0; }
+.case-studies-section .case-studies-grids .grid .overlay { z-index: 2 !important; left: 0 !important; top: 0 !important; }
+p.case-studies-hint { width: 100% !important; max-width: none !important; float: none !important; margin: -0.5rem 0 1.75rem !important; text-align: center !important; }
+.service-section .service-grids { margin: 0 !important; width: auto !important; }
+/* 9.7 Segunda conferência */
+.blog-section .row:not(:has(.entry-details)) > .col-lg-8 { display: none !important; }
+.blog-section .row:not(:has(.entry-details)) > .col-lg-4 { width: 100% !important; float: none !important; }
+.blog-section .row:not(:has(.entry-details)) .section-title-s4 {
+  max-width: 46rem; margin: 0 auto !important; padding-left: 0 !important;
+  text-align: center; display: flex; flex-direction: column; align-items: center;
+}
+.blog-section .row:not(:has(.entry-details)) .section-title-s4 h2 { text-transform: none !important; }
+.site-footer .widget ul li a.footer-wa { background: #25D366 !important; color: #0B3B1E !important; }
+.site-footer .widget ul li a.footer-wa:hover { background: #1EBE5A !important; color: #04230F !important; }
+@media (min-width: 992px) {
+  .site-footer .upper-footer .row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.2fr); }
+  .site-footer .link-widget ul li a { white-space: nowrap; }
+}
+/* Cards: o nome do público fica inteiro; só a descrição abre */
+.case-studies-section .case-studies-grids .grid .content { transform: none !important; }
+.case-studies-section .case-studies-grids .grid .cat { margin: 0 !important; }
+.case-studies-section .case-studies-grids .grid h3 {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, margin 0.35s ease !important;
+}
+.case-studies-section .case-studies-grids .grid:hover h3,
+.case-studies-section .case-studies-grids .grid:focus-visible h3,
+.case-studies-section .case-studies-grids .grid.is-open h3 { max-height: 8rem; margin-top: 0.75rem !important; }

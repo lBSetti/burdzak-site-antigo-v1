@@ -350,8 +350,9 @@
                 </div>
             </div> <!-- end container -->
             <div class="content-area">
-                <div class="case-studies-grids case-studies-slider">
-                    <div class="grid">
+                <p class="case-studies-hint"><i class="fi fi-rr-hand-pointer" aria-hidden="true"></i>Passe o mouse ou toque nas fotos para ver como atuamos</p>
+                <div class="case-studies-grids">
+                    <div class="grid" tabindex="0">
                         <div class="img-holder">
                             <img src="assets/images/case-studies/img-1.jpg" alt>
                         </div>
@@ -362,7 +363,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="grid">
+                    <div class="grid" tabindex="0">
                         <div class="img-holder">
                             <img src="assets/images/case-studies/img-2.jpg" alt>
                         </div>
@@ -373,7 +374,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="grid">
+                    <div class="grid" tabindex="0">
                         <div class="img-holder">
                             <img src="assets/images/case-studies/img-3.jpg" alt>
                         </div>
@@ -384,7 +385,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="grid">
+                    <div class="grid" tabindex="0">
                         <div class="img-holder">
                             <img src="assets/images/case-studies/img-4.jpg" alt>
                         </div>
@@ -452,7 +453,7 @@
         <!--                </div>-->
         <!--            </div>-->
         <!--        </div>-->
-        <!--    </div> <!-- end container -->-->
+        <!--    </div> end container -->
         <!--</section>-->
         <!-- end testimonials-section -->
 
@@ -508,7 +509,7 @@
                                 </div>
                                 <ul>
                                     <li>Rua Zeila Moura dos Santos, 101, sala 905, bairro Cristo Rei, Curitiba, Paraná, CEP: 80050-605</li>
-                                    <li>+55 (41) 99944-9880</li>
+                                    <li><a class="footer-wa" href="https://wa.me/5541999449880?text=Ol%C3%A1!%20Vim%20pelo%20site%2C%20gostaria%20de%20saber%20sobre%20o%20escrit%C3%B3rio." target="_blank" rel="noopener"><i class="fi fi-brands-whatsapp" aria-hidden="true"></i>+55 (41) 99944-9880</a></li>
                                     <li>jefferson@burdzakadvocacia.com </li>
                                     <li><a href="https://www.instagram.com/jeffersonburdzak.adv" target="blank" style="color: #cdced0;">@jeffersonburdzak.adv</a></li>
                                 </ul>
@@ -520,11 +521,11 @@
                                     <h3>Acesso Rápido</h3>
                                 </div>
                                 <ul>
-                                    <li><a href="#">Home</a></li>
-                                    <li><a href="#">Sobre nós</a></li>
-                                    <li><a href="#">Serviços</a></li>
-                                    <li><a href="#">Blog</a></li>
-                                    <li><a href="#">Contato</a></li>
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="about.html">Sobre nós</a></li>
+                                    <li><a href="service-single.html">Serviços</a></li>
+                                    <li><a href="blog.html">Blog</a></li>
+                                    <li><a href="contact.html">Contato</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -534,11 +535,11 @@
                                     <h3>Áreas de Atuação</h3>
                                 </div>
                                 <ul>
-                                    <li><a href="#">Compra e Venda de Imóveis</a></li>
-                                    <li><a href="#">Contratos Imobiliários</a></li>
-                                    <li><a href="#">Regularização de Imóveis</a></li>
-                                    <li><a href="#">Planejamento Sucessório</a></li>
-                                    <li><a href="#">Inventário e Partilha</a></li>
+                                    <li><a href="service-single.html">Compra e Venda de Imóveis</a></li>
+                                    <li><a href="service-single.html">Contratos Imobiliários</a></li>
+                                    <li><a href="service-single.html">Regularização de Imóveis</a></li>
+                                    <li><a href="service-single.html">Planejamento Sucessório</a></li>
+                                    <li><a href="service-single.html">Inventário e Partilha</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -573,5 +574,26 @@
 
     <!-- Custom script for this template -->
     <script src="assets/js/script.js"></script>
+    <script id="cs-toggle">
+    /* Nossos clientes: toque abre e fecha o card; o "+" para de pulsar depois da primeira interação */
+    (function () {
+        var wrap = document.querySelector('.case-studies-grids');
+        if (!wrap) return;
+        var cards = wrap.querySelectorAll('.grid');
+        function used() { wrap.classList.add('was-used'); }
+        cards.forEach(function (card) {
+            card.addEventListener('mouseenter', used);
+            card.addEventListener('click', function () {
+                var open = !card.classList.contains('is-open');
+                cards.forEach(function (c) { c.classList.remove('is-open'); });
+                card.classList.toggle('is-open', open);
+                used();
+            });
+            card.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+            });
+        });
+    })();
+    </script>
 </body>
 </html>
