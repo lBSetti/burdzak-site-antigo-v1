@@ -2,13 +2,23 @@
 <html lang="pt-BR">
 <head>
     <meta charset="utf-8">
-    <meta name="robots" content="noindex">
+    <meta name="robots" content="noindex, follow">
+    <base href="/">
+    <script>
+    (function () {
+        var mapa = {'/index.php': '/', '/blog.php': '/', '/blog-single-fullwidth.php': '/', '/blog-single-fullwidth-preview.php': '/', '/faq.html': '/service-single.html', '/faq': '/service-single.html'};
+        var p = location.pathname.replace(/\/+$/, '') || '/';
+        var destino = mapa[p] || (/\.php$/.test(p) ? '/' : null);
+        if (destino) location.replace(destino);
+    })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="irstheme">
 
     <title>Página não encontrada | Burdzak Advocacia</title>
     
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-brands/css/uicons-brands.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
     <link href="assets/css/themify-icons.css" rel="stylesheet">
     <link href="assets/css/flaticon.css" rel="stylesheet">
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
@@ -22,6 +32,7 @@
     <link href="assets/css/jquery.fancybox.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/ajustes.css" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
@@ -32,6 +43,23 @@
 </head>
 
 <body>
+    
+    <a href="https://wa.me/5541999449880?text=Olá! Vim pelo site, gostaria de saber sobre o escritório." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"
+      style="
+        position: fixed;
+        left: 40px;
+        bottom: 30px;
+        width: 56px;
+        height: 56px;
+        border-radius: 999px;
+        background: #859162;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        box-shadow: 0 10px 25px rgba(0,0,0,.18);">
+      <i class="fi fi-brands-whatsapp" style="color: white;padding-top: 6px;"></i>
+    </a>
 
     <!-- start page-wrapper -->
     <div class="page-wrapper">
@@ -64,8 +92,8 @@
                         <div class="col col-md-2">
                             <div class="social">
                                 <ul class="clearfix">
-                                    <li><a href="#"><i class="fa-brands fa-whatsapp"></i></a></li>
-                                    <li><a href="#"><i class="ti-email"></i></a></li>
+                                    <li><a href="https://wa.me/5541999449880?text=Olá! Vim pelo site, gostaria de saber sobre o escritório" target="_blank"><i class="fi fi-brands-whatsapp"></i></a></li>
+                                    <li><a href="https://www.instagram.com/jeffersonburdzak.adv" target="_blank"><i class="fi fi-brands-instagram"></i></a></li>
                                 </ul>
                             </div>
                         </div>
@@ -82,7 +110,7 @@
                             <span class="icon-bar"></span>
                             <span class="icon-bar"></span>
                         </button>
-                        <!-- <a class="navbar-brand" href="index.html"><img src="assets/images/logo.png" alt></a> -->
+                         <a class="navbar-brand" href="index.html"><img src="assets/images/logo.png" alt></a> 
                     </div>
                     <div id="navbar" class="navbar-collapse collapse navbar-right navigation-holder">
                         <button class="close-navbar"><i class="ti-close"></i></button>
@@ -112,126 +140,72 @@
             <div class="container">
                 <div class="row">
                     <div class="col col-xs-12">
-                        <h2>404</h2>
-                        <p>Gregor then turned to look out the window at the weather</p>
-                    </div>
-                </div> <!-- end row -->
-            </div> <!-- end container -->
-        </section>        
-        <!-- end page-title -->
-
-
-        <!-- start error-404-section -->
-        <section class="error-404-section section-padding">
-            <div class="container">
-                <div class="row">
-                    <div class="col col-xs-12">
-                        <div class="content clearfix">
-                            <div class="error">
-                                <h2>404</h2>
-                            </div>
-                            <div class="error-message">
-                                <h3>Oops! Page Not Found!</h3>
-                                <p>We’re sorry but we can’t seem to find the page you requested. This might be because you have typed the web address incorrectly.</p>
-                                <a href="#" class="theme-btn">Back to home</a>
-                            </div>
-                        </div>
-                    </div>
-                </div> <!-- end row -->
-            </div> <!-- end container -->
-        </section>    
-        <!-- end error-404-section -->            
-
-
-        <!-- start site-footer -->
-        <footer class="site-footer">
-            <div class="social-newsletter-area">
-                <div class="container">
-                    <div class="row">
-                        <div class="col col-xs-12">
-                            <div class="social-newsletter-content clearfix">
-                                <div class="social-area">
-                                    <ul class="clearfix">
-                                        <li><a href="#"><i class="ti-facebook"></i></a></li>
-                                        <li><a href="#"><i class="ti-twitter-alt"></i></a></li>
-                                        <li><a href="#"><i class="ti-linkedin"></i></a></li>
-                                        <li><a href="#"><i class="ti-pinterest"></i></a></li>
-                                    </ul>
-                                </div>
-                                <div class="logo-area">
-                                    <!-- <img src="assets/images/footer-logo.png" alt> -->
-                                </div>
-                                <div class="newsletter-area">
-                                    <div class="inner">
-                                        <h3>Lorem Ipsum</h3>
-                                        <form>
-                                            <div class="input-1">
-                                                <input type="email" class="form-control" placeholder="Lorem Ipsum *" required="">
-                                            </div>
-                                            <div class="submit clearfix">
-                                                <button type="submit"><i class="fi flaticon-paper-plane"></i></button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <h2>Página não encontrada</h2>
+                        <p>O endereço que você abriu não existe mais ou mudou de lugar.</p>
                     </div>
                 </div>
             </div>
+        </section>
+        <!-- end page-title -->
+
+        <section class="section-padding" style="text-align:center">
+            <div class="container">
+                <p style="color:#454938;font-size:18px;max-width:560px;margin:0 auto 30px">Você pode voltar para a página inicial ou falar com o escritório pelo WhatsApp.</p>
+                <a href="index.html" class="theme-btn">Ir para a página inicial</a>
+            </div>
+        </section>
+
+        <!-- start site-footer -->
+        <footer class="site-footer">
             <div class="upper-footer">
                 <div class="container">
                     <div class="row">
-                        <div class="col col-lg-3 col-md-3 col-sm-6">
+                        <div class="col col-lg-4 col-md-4 col-sm-6">
                             <div class="widget about-widget">
                                 <div class="widget-title">
-                                    <h3>Lorem Ipsum</h3>
+                                    <h3>Burdzak Advocacia</h3>
                                 </div>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+                                <p>Atuação especializada em Direito Imobiliário e Sucessório, com foco em segurança jurídica, clareza e resultados concretos. Atendimento individualizado e estratégia sob medida para cada cliente.</p>
                             </div>
                         </div>
                         <div class="col col-lg-3 col-md-3 col-sm-6">
                             <div class="widget contact-widget service-link-widget">
                                 <div class="widget-title">
-                                    <h3>Lorem Ipsum</h3>
+                                    <h3>Fale Conosco</h3>
                                 </div>
                                 <ul>
-                                    <li>Lorem ipsum dolor sit amet, consectetur</li>
-                                    <li><span>Lorem:</span> 00000000</li>
-                                    <li><span>Lorem:</span> lorem@ipsum.com</li>
-                                    <li><span>Lorem:</span> 00h - 00h</li>
+                                    <li>Rua Zeila Moura dos Santos, 101, sala 905, bairro Cristo Rei, Curitiba, Paraná, CEP: 80050-605</li>
+                                    <li><a class="footer-wa" href="https://wa.me/5541999449880?text=Ol%C3%A1!%20Vim%20pelo%20site%2C%20gostaria%20de%20saber%20sobre%20o%20escrit%C3%B3rio." target="_blank" rel="noopener"><i class="fi fi-brands-whatsapp" aria-hidden="true"></i>+55 (41) 99944-9880</a></li>
+                                    <li>jefferson@burdzakadvocacia.com </li>
+                                    <li><a href="https://www.instagram.com/jeffersonburdzak.adv" target="blank" style="color: #cdced0;">@jeffersonburdzak.adv</a></li>
                                 </ul>
                             </div>
                         </div>
-                        <div class="col col-lg-3 col-md-3 col-sm-6">
+                        <div class="col col-lg-2 col-md-2 col-sm-6">
                             <div class="widget link-widget">
                                 <div class="widget-title">
-                                    <h3>Lorem Ipsum</h3>
+                                    <h3>Acesso Rápido</h3>
                                 </div>
                                 <ul>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                </ul>
-                                <ul>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
+                                    <li><a href="index.html">Home</a></li>
+                                    <li><a href="about.html">Sobre nós</a></li>
+                                    <li><a href="service-single.html">Serviços</a></li>
+                                    <li><a href="blog.html">Blog</a></li>
+                                    <li><a href="contact.html">Contato</a></li>
                                 </ul>
                             </div>
                         </div>
                         <div class="col col-lg-3 col-md-3 col-sm-6">
                             <div class="widget link-widget line-widget-2">
                                 <div class="widget-title">
-                                    <h3>Lorem Ipsum</h3>
+                                    <h3>Áreas de Atuação</h3>
                                 </div>
                                 <ul>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
-                                    <li><a href="#">Lorem Ipsum</a></li>
+                                    <li><a href="service-single.html">Compra e Venda de Imóveis</a></li>
+                                    <li><a href="service-single.html">Contratos Imobiliários</a></li>
+                                    <li><a href="service-single.html">Regularização de Imóveis</a></li>
+                                    <li><a href="service-single.html">Planejamento Sucessório</a></li>
+                                    <li><a href="service-single.html">Inventário e Partilha</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -250,6 +224,9 @@
             </div>
         </footer>
         <!-- end site-footer -->
+
+
+
     </div>
     <!-- end of page-wrapper -->
 
